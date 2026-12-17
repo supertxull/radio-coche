@@ -91,6 +91,8 @@ class MainActivity : ComponentActivity() {
     override fun onPause() {
         inFront = false
         vm.onForeground(false)
+        // El launcher sabe así si la Radio estaba delante al apagar el coche.
+        LauncherBridge.send(this, vm.ui.value, front = false, force = true)
         super.onPause()
     }
 
