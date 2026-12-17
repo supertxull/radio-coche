@@ -27,7 +27,7 @@ object LauncherBridge {
     /** Lo que ve el launcher; si no cambia, no se vuelve a enviar. */
     private var last: List<Any?>? = null
 
-    fun send(ctx: Context, u: UiState, front: Boolean, force: Boolean = false) {
+    fun send(ctx: Context, u: UiState, front: Boolean, force: Boolean = false, opened: Boolean = false) {
         val cfg = u.cfg
         val name = u.info?.ps?.takeIf { it.isNotBlank() } ?: u.psOf(u.freq) ?: ""
         val text = u.info?.radioText ?: ""
@@ -51,6 +51,8 @@ object LauncherBridge {
             .putExtra("pFreq", pFreq.toTypedArray())
             .putExtra("pName", pName.toTypedArray())
             .putExtra("front", front)
+            // Solo true al ponerse delante: es cuando la radio pasa a oírse.
+            .putExtra("opened", opened)
         runCatching { ctx.sendBroadcast(intent) }
     }
 }

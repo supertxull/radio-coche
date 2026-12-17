@@ -78,7 +78,7 @@ class MainActivity : ComponentActivity() {
         DayNight.apply()
         vm.onForeground(true)
         inFront = true
-        LauncherBridge.send(this, vm.ui.value, front = true, force = true)
+        LauncherBridge.send(this, vm.ui.value, front = true, force = true, opened = true)
     }
 
     override fun onDestroy() {
